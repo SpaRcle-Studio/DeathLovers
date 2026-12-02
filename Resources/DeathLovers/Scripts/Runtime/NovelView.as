@@ -44,14 +44,6 @@ class NovelView
     TextMesh@ skipTriangle2;
     float skipTime = 0;
 
-    FVector2 Vec(float x, float y)
-    {
-        FVector2 result;
-        result.x = x;
-        result.y = y;
-        return result;
-    }
-
     void Priority(GameObject@ object, int order)
     {
         cast<TransformRect@>(object.GetTransform()).localPriority = order;
@@ -63,12 +55,12 @@ class NovelView
         @object.transform = TransformRect();
         TransformRect@ rect = cast<TransformRect@>(object.GetTransform());
         RectAnchors anchors;
-        anchors.min = Vec(0, 1);
-        anchors.max = Vec(0, 1);
+        anchors.min = FVector2(0, 1);
+        anchors.max = FVector2(0, 1);
         rect.SetAnchors(anchors);
-        rect.SetPivot(Vec(0, 1));
-        rect.SetSize(Vec(w, h));
-        rect.SetAnchoredPosition(Vec(x, -y));
+        rect.SetPivot(FVector2(0, 1));
+        rect.SetSize(FVector2(w, h));
+        rect.SetAnchoredPosition(FVector2(x, -y));
         return object;
     }
 
@@ -108,7 +100,7 @@ class NovelView
         @root = Rect(novel, "Runtime", 0, 0, 1920, 1080);
         root.SetEnabled(false);
         NovelVisualSlot@ black = Image(root, "Black");
-        cast<TransformRect>(black.object.GetTransform()).set_localPriority(-100);
+        Priority(black.object, -100);
         black.image.SetMaterial("DeathLovers/Materials/RuntimeBlack.mat");
         @backgroundOld = Image(root, "BackgroundOld");
         @background = Image(root, "Background");
@@ -117,8 +109,8 @@ class NovelView
         NovelVisualSlot@ previous;
         for (uint i = 0; i < 3; ++i)
         {
-            NovelVisualSlot@ old = Image(root, "CharacterOld" + RuntimeValues::Index(i));
-            NovelVisualSlot@ layer = Image(root, "Character" + RuntimeValues::Index(i));
+            NovelVisualSlot@ old = Image(root, "CharacterOld" + i);
+            NovelVisualSlot@ layer = Image(root, "Character" + i);
             Priority(old.object, 10 + int(i) * 2);
             Priority(layer.object, 11 + int(i) * 2);
             @layer.next = old;
@@ -141,7 +133,7 @@ class NovelView
         Priority(adv, 30);
         NovelVisualSlot@ window = Image(adv, "Window");
         Priority(window.object, 0);
-        cast<TransformRect@>(window.object.GetTransform()).SetSize(Vec(1920, 280));
+        cast<TransformRect@>(window.object.GetTransform()).SetSize(FVector2(1920, 280));
         window.image.SetTexturePath("DeathLovers/UI/textbox.png");
         @speaker = Label(Rect(adv, "Speaker", 360, 12, 1200, 50), "");
         @dialogue = Label(Rect(adv, "Text", 360, 62, 1200, 190), "");
@@ -159,7 +151,7 @@ class NovelView
         for (uint i = 0; i < 6; ++i)
         {
             NovelVisualSlot slot;
-            @slot.object = Rect(nvlContent, "Entry" + RuntimeValues::Index(i), 0, float(i) * 188, 1170, 173);
+            @slot.object = Rect(nvlContent, "Entry" + i, 0, float(i) * 188, 1170, 173);
             @slot.text = Label(slot.object, "");
             if (previous is null)
             {
@@ -179,8 +171,8 @@ class NovelView
         @skipIndicator = skip.object;
         Priority(skipIndicator, 100);
         TransformRect@ skipRect = cast<TransformRect@>(skipIndicator.GetTransform());
-        skipRect.SetSize(Vec(303, 53));
-        skipRect.SetAnchoredPosition(Vec(0, -15));
+        skipRect.SetSize(FVector2(303, 53));
+        skipRect.SetAnchoredPosition(FVector2(0, -15));
         skip.image.SetTexturePath("DeathLovers/UI/skip.png");
         TextMesh@ skipLabel = Label(Rect(skipIndicator, "Label", 24, 8, 125, 37), "Пропускаю");
         skipLabel.fontSize = 24;
@@ -195,21 +187,21 @@ class NovelView
         for (uint i = 0; i < 8; ++i)
         {
             NovelVisualSlot slot;
-            @slot.object = Rect(choiceRoot, "Choice" + RuntimeValues::Index(i), 0, float(i) * 150, 1200, 117);
+            @slot.object = Rect(choiceRoot, "Choice" + i, 0, float(i) * 150, 1200, 117);
             NovelVisualSlot@ idleBackground = Image(slot.object, "IdleBackground");
             @slot.image = idleBackground.image;
-            cast<TransformRect@>(idleBackground.object.GetTransform()).SetSize(Vec(1200, 117));
+            cast<TransformRect@>(idleBackground.object.GetTransform()).SetSize(FVector2(1200, 117));
             slot.image.SetTexturePath("DeathLovers/UI/button/choice_idle_background.png");
             slot.image.SetSubtreeOpacity(0);
             @slot.hoverBackground = Image(slot.object, "HoverBackground");
             slot.hoverBackground.image.SetTexturePath("DeathLovers/UI/button/choice_hover_background.png");
-            cast<TransformRect@>(slot.hoverBackground.object.GetTransform()).SetSize(Vec(1200, 117));
+            cast<TransformRect@>(slot.hoverBackground.object.GetTransform()).SetSize(FVector2(1200, 117));
             slot.hoverBackground.image.SetSubtreeOpacity(0);
             @slot.text = Label(Rect(slot.object, "Label", 90, 8, 1020, 101), "");
             slot.text.horizontalAlignment = TextAlignmentHorizontal::Center;
             slot.text.verticalAlignment = TextAlignmentVertical::Middle;
             @slot.button = cast<UIButton@>(slot.object.GetOrCreateComponent("UIButton"));
-            slot.button.SetClickReceiver(receiver, "Choose" + RuntimeValues::Index(i));
+            slot.button.SetClickReceiver(receiver, "Choose" + i);
             if (previous is null)
             {
                 @choices = slot;
@@ -225,7 +217,7 @@ class NovelView
 
     TextMesh@ SkipTriangle(uint index)
     {
-        TextMesh@ text = Label(Rect(skipIndicator, "Triangle" + RuntimeValues::Index(index), 157 + float(index) * 26, 8, 24, 37), "▸");
+        TextMesh@ text = Label(Rect(skipIndicator, "Triangle" + index, 157 + float(index) * 26, 8, 24, 37), "▸");
         text.SetFontPath("DeathLovers/Fonts/DejaVuSans.font");
         text.fontSize = 24;
         text.characterSpacing = 0;
@@ -314,7 +306,7 @@ class NovelView
             uint visibleLines = p.nvl.size() - first;
             float contentHeight = visibleLines > 0 ? float(visibleLines) * 188 - 15 : 0;
             TransformRect@ contentRect = cast<TransformRect@>(nvlContent.GetTransform());
-            contentRect.SetSize(Vec(1170, contentHeight > 1010 ? contentHeight : 1010));
+            contentRect.SetSize(FVector2(1170, contentHeight > 1010 ? contentHeight : 1010));
             for (uint i = 0; i < 6; ++i)
             {
                 NovelVisualSlot@ slot = At(nvlEntries, i);
@@ -326,7 +318,7 @@ class NovelView
                     line.Paint(slot.text);
                 }
             }
-            nvlScroll.SetNormalizedPosition(Vec(0, 1));
+            nvlScroll.SetNormalizedPosition(FVector2(0, 1));
         }
         Progress(p);
     }
@@ -445,15 +437,15 @@ class NovelView
             NovelVisualSlot@ slot = At(choices, i);
             float height = slot.height;
             TransformRect@ rect = cast<TransformRect@>(slot.object.GetTransform());
-            rect.SetAnchoredPosition(Vec(0, -totalHeight));
-            rect.SetSize(Vec(1200, height));
-            cast<TransformRect@>(slot.image.GetGameObject().GetTransform()).SetSize(Vec(1200, height));
-            cast<TransformRect@>(slot.hoverBackground.object.GetTransform()).SetSize(Vec(1200, height));
-            cast<TransformRect@>(slot.text.GetGameObject().GetTransform()).SetSize(Vec(1020, height - 16));
+            rect.SetAnchoredPosition(FVector2(0, -totalHeight));
+            rect.SetSize(FVector2(1200, height));
+            cast<TransformRect@>(slot.image.GetGameObject().GetTransform()).SetSize(FVector2(1200, height));
+            cast<TransformRect@>(slot.hoverBackground.object.GetTransform()).SetSize(FVector2(1200, height));
+            cast<TransformRect@>(slot.text.GetGameObject().GetTransform()).SetSize(FVector2(1020, height - 16));
             totalHeight += height + 33;
         }
         totalHeight = totalHeight > 0 ? totalHeight - 33 : 0;
-        cast<TransformRect@>(choiceRoot.GetTransform()).SetAnchoredPosition(Vec(360, -(540 - totalHeight * 0.5f)));
+        cast<TransformRect@>(choiceRoot.GetTransform()).SetAnchoredPosition(FVector2(360, -(540 - totalHeight * 0.5f)));
     }
 
     /// Hides the dialogue window, NVL page and choices (H / middle mouse button); the state is kept.

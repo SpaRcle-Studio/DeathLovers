@@ -55,9 +55,9 @@ class LoadingScreen : ScriptBehaviour
             }
             loaded = text.GetLoadedGlyphCount();
             tempText = "Loading font: ";
-            tempText = tempText + StringUtils::Instance().IntToString(loaded);
+            tempText = tempText + loaded;
             tempText = tempText + " / ";
-            tempText = tempText + StringUtils::Instance().IntToString(totalGraphemes);
+            tempText = tempText + totalGraphemes;
             statusTextMesh.SetText(tempText);
             isTextLoaded = loaded == totalGraphemes;
             return;
@@ -68,10 +68,10 @@ class LoadingScreen : ScriptBehaviour
             if (!isTexturesQueued) {
                 gGameGlobalData.textures.clear();
                 gGameGlobalData.textures.reserve(128);
-                auto gamePath = StringUtils::Instance().ConcatPath(ResourceManager::Instance().GetResPathRef(), "DeathLovers");
+                auto gamePath = ResourceManager::Instance().GetResPathRef().Concat("DeathLovers");
                 VFS::Instance().GetFilesInDirectory(gameResources, gamePath, true, true);
                 for (uint i = 0; i < gameResources.size(); i++) {
-                    gameResources[i] = StringUtils::Instance().RemoveSubPath(gameResources[i], ResourceManager::Instance().GetResPathRef());
+                    gameResources[i] = gameResources[i].RemoveSubPath(ResourceManager::Instance().GetResPathRef());
                     StringView path = gameResources[i];
                     if (path.ends_with(".png") || path.ends_with(".jpg")) {
                         ResourceRef<Texture> ref;
@@ -96,9 +96,9 @@ class LoadingScreen : ScriptBehaviour
             }
 
             tempText = "Loading textures: ";
-            tempText = tempText + StringUtils::Instance().IntToString(loadedResources);
+            tempText = tempText + loadedResources;
             tempText = tempText + " / ";
-            tempText = tempText + StringUtils::Instance().IntToString(totalResources);
+            tempText = tempText + totalResources;
             statusTextMesh.SetText(tempText);
         }
 

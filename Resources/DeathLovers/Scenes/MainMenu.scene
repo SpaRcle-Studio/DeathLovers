@@ -17404,9 +17404,9 @@ null
 													-f:540
 											-o:scale
 												-v:x
-													-f:0.994832
+													-f:0.979097
 												-v:y
-													-f:0.994832
+													-f:0.979097
 												-v:z
 													-f:1
 											-v:localPriority
@@ -17540,33 +17540,33 @@ null
 						-o:ptr
 							-o:translation
 								-v:x
-									-f:679
+									-f:701
 								-v:y
 									-f:378
 							-o:size
 								-v:x
-									-f:1929.97
+									-f:1960.99
 								-v:y
-									-f:1074.42
+									-f:1057.42
 							-o:offsetMin
 								-v:x
-									-f:-285.987
+									-f:-279.496
 								-v:y
-									-f:-159.209
+									-f:-150.712
 							-o:offsetMax
 								-v:x
-									-f:1643.99
+									-f:1681.5
 								-v:y
-									-f:915.209
+									-f:906.712
 							-o:anchors
 								-o:min
 								-o:max
 							-o:scale
 								-v:x
-									-f:0.703636
+									-f:0.714945
 								-v:y
-									-f:0.703636
+									-f:0.714945
 								-v:z
-									-f:0.703636
+									-f:0.714945
 							-v:localPriority
 								-i:0

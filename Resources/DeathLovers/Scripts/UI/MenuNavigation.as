@@ -603,18 +603,18 @@ class MenuNavigation : ScriptBehaviour
         float bottom = -0.1f;
         float top = 1.1f;
         RectAnchors anchors;
-        anchors.min = runtime.view.Vec(left, bottom);
-        anchors.max = runtime.view.Vec(right, top);
+        anchors.min = FVector2(left, bottom);
+        anchors.max = FVector2(right, top);
         rect.SetAnchors(anchors);
-        rect.SetPivot(runtime.view.Vec(0.5f, 0.5f));
-        rect.SetSize(runtime.view.Vec(0, 0));
-        rect.SetAnchoredPosition(runtime.view.Vec(0, 0));
+        rect.SetPivot(FVector2(0.5f, 0.5f));
+        rect.SetSize(FVector2(0, 0));
+        rect.SetAnchoredPosition(FVector2(0, 0));
         rect.localPriority = 1;
         column.GetOrCreateComponent("RectMask2D");
         // Stretch the image back over the whole layer: anchors are relative to the column.
         RectAnchors full;
-        full.min = runtime.view.Vec(-left / (right - left), -bottom / (top - bottom));
-        full.max = runtime.view.Vec((1 - left) / (right - left), (1 - bottom) / (top - bottom));
+        full.min = FVector2(-left / (right - left), -bottom / (top - bottom));
+        full.max = FVector2((1 - left) / (right - left), (1 - bottom) / (top - bottom));
         MenuImage(column, "Image", full, "DeathLovers/UI/parallax/prlx_fg.png", 0);
         return column;
     }
@@ -625,9 +625,9 @@ class MenuNavigation : ScriptBehaviour
         @image.transform = TransformRect();
         TransformRect@ rect = cast<TransformRect@>(image.GetTransform());
         rect.SetAnchors(anchors);
-        rect.SetPivot(runtime.view.Vec(0.5f, 0.5f));
-        rect.SetSize(runtime.view.Vec(0, 0));
-        rect.SetAnchoredPosition(runtime.view.Vec(0, 0));
+        rect.SetPivot(FVector2(0.5f, 0.5f));
+        rect.SetSize(FVector2(0, 0));
+        rect.SetAnchoredPosition(FVector2(0, 0));
         rect.localPriority = priority;
         FVector3 scale;
         scale.x = 1.1f;
@@ -651,8 +651,8 @@ class MenuNavigation : ScriptBehaviour
         float scale, int priority)
     {
         RectAnchors anchors;
-        anchors.min = runtime.view.Vec(left / 2594.0f, 1.0f - (top + height * scale) / 1080.0f);
-        anchors.max = runtime.view.Vec((left + width * scale) / 2594.0f, 1.0f - top / 1080.0f);
+        anchors.min = FVector2(left / 2594.0f, 1.0f - (top + height * scale) / 1080.0f);
+        anchors.max = FVector2((left + width * scale) / 2594.0f, 1.0f - top / 1080.0f);
         GameObject@ image = MenuImage(layer, name + "Character", anchors, "", priority);
         image.SetEnabled(false);
         return image;
@@ -809,9 +809,9 @@ class MenuNavigation : ScriptBehaviour
         }
         readingHistory.SetEnabled(true);
         float height = text.GetTextBounds().h + 60;
-        cast<TransformRect@>(body.GetTransform()).SetSize(runtime.view.Vec(1200, height > 850 ? height : 850));
+        cast<TransformRect@>(body.GetTransform()).SetSize(FVector2(1200, height > 850 ? height : 850));
         // Unity convention: 0 is the bottom, so the history opens on the latest line.
-        cast<UIScrollRect@>(viewport.GetComponent("UIScrollRect")).SetNormalizedPosition(runtime.view.Vec(0, 0));
+        cast<UIScrollRect@>(viewport.GetComponent("UIScrollRect")).SetNormalizedPosition(FVector2(0, 0));
         @modal = readingHistory;
         Button(readingHistory, "Back").Focus();
         inputBarrier = 0.1f;
@@ -1149,7 +1149,7 @@ class MenuNavigation : ScriptBehaviour
         if (developmentRuntime)
         {
             runtimeProbeReport = SerializeScriptValue(runtime.trace);
-            runtimeProbeText.SetText("Trace in runtimeProbeReport: " + RuntimeValues::Index(runtime.trace.size()) + " commands");
+            runtimeProbeText.SetText("Trace in runtimeProbeReport: " + runtime.trace.size() + " commands");
             if (inGame && !gameMenuOpen)
             {
                 runtime.view.FocusNarrative(runtime.PhaseName() == "WaitingChoice");

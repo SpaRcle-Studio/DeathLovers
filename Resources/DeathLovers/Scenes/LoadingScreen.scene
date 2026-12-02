@@ -380,17 +380,17 @@ use numeric depth: false
 						-o:ptr
 							-o:translation
 								-v:x
-									-f:679
+									-f:701
 								-v:y
 									-f:378
 							-o:size
 								-v:x
-									-f:1358
+									-f:1402
 								-v:y
 									-f:756
 							-o:offsetMax
 								-v:x
-									-f:1358
+									-f:1402
 								-v:y
 									-f:756
 							-o:anchors

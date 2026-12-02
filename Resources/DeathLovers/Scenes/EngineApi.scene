@@ -101,24 +101,27 @@ use numeric depth: false
 														-i:703000001
 													-o:material
 														-v:type
-															-s:UniqueMaterial
+															-s:Material
 														-o:ptr
-															-o:data
-																-v:type
-																	-s:MaterialData
-																-o:ptr
-																	-a:shaderDefines
-																	-o:defaultShader
-																		-v:shaderPath
-																			-s:Engine/Shaders/UI/text-mesh.srsl
-																		-a:uniforms
-																		-a:samplers
-																			-k:i
-																				-o:d
-																					-v:id
-																						-s:diffuse
-																					-v:type
-																						-s:Sampler2D
+															-o:source
+																-v:mode
+																	-s:Embedded
+																-o:embedded
+																	-v:type
+																		-s:MaterialData
+																	-o:ptr
+																		-a:shaderDefines
+																		-o:defaultShader
+																			-v:shaderPath
+																				-s:Engine/Shaders/UI/text-mesh.srsl
+																			-a:uniforms
+																			-a:samplers
+																				-k:i
+																					-o:d
+																						-v:id
+																							-s:diffuse
+																						-v:type
+																							-s:Sampler2D
 													-o:font
 														-v:id
 															-s:DeathLovers/Fonts/Pangolin.font
@@ -190,24 +193,27 @@ use numeric depth: false
 														-i:703000004
 													-o:material
 														-v:type
-															-s:UniqueMaterial
+															-s:Material
 														-o:ptr
-															-o:data
-																-v:type
-																	-s:MaterialData
-																-o:ptr
-																	-a:shaderDefines
-																	-o:defaultShader
-																		-v:shaderPath
-																			-s:Engine/Shaders/UI/text-mesh.srsl
-																		-a:uniforms
-																		-a:samplers
-																			-k:i
-																				-o:d
-																					-v:id
-																						-s:diffuse
-																					-v:type
-																						-s:Sampler2D
+															-o:source
+																-v:mode
+																	-s:Embedded
+																-o:embedded
+																	-v:type
+																		-s:MaterialData
+																	-o:ptr
+																		-a:shaderDefines
+																		-o:defaultShader
+																			-v:shaderPath
+																				-s:Engine/Shaders/UI/text-mesh.srsl
+																			-a:uniforms
+																			-a:samplers
+																				-k:i
+																					-o:d
+																						-v:id
+																							-s:diffuse
+																						-v:type
+																							-s:Sampler2D
 													-o:font
 														-v:id
 															-s:DeathLovers/Fonts/Pangolin.font
@@ -267,24 +273,27 @@ use numeric depth: false
 														-i:703000006
 													-o:material
 														-v:type
-															-s:UniqueMaterial
+															-s:Material
 														-o:ptr
-															-o:data
-																-v:type
-																	-s:MaterialData
-																-o:ptr
-																	-a:shaderDefines
-																	-o:defaultShader
-																		-v:shaderPath
-																			-s:Engine/Shaders/UI/text-mesh.srsl
-																		-a:uniforms
-																		-a:samplers
-																			-k:i
-																				-o:d
-																					-v:id
-																						-s:diffuse
-																					-v:type
-																						-s:Sampler2D
+															-o:source
+																-v:mode
+																	-s:Embedded
+																-o:embedded
+																	-v:type
+																		-s:MaterialData
+																	-o:ptr
+																		-a:shaderDefines
+																		-o:defaultShader
+																			-v:shaderPath
+																				-s:Engine/Shaders/UI/text-mesh.srsl
+																			-a:uniforms
+																			-a:samplers
+																				-k:i
+																					-o:d
+																						-v:id
+																							-s:diffuse
+																						-v:type
+																							-s:Sampler2D
 													-o:font
 														-v:id
 															-s:DeathLovers/Fonts/Pangolin.font
@@ -471,24 +480,27 @@ use numeric depth: false
 																		-i:703000014
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -603,24 +615,27 @@ use numeric depth: false
 																		-i:703000018
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -735,24 +750,27 @@ use numeric depth: false
 																		-i:703000022
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -867,24 +885,27 @@ use numeric depth: false
 																		-i:703000026
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -999,24 +1020,27 @@ use numeric depth: false
 																		-i:703000030
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -1131,24 +1155,27 @@ use numeric depth: false
 																		-i:703000034
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -1263,24 +1290,27 @@ use numeric depth: false
 																		-i:703000038
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -1395,24 +1425,27 @@ use numeric depth: false
 																		-i:703000042
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -1527,24 +1560,27 @@ use numeric depth: false
 																		-i:703000046
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -1659,24 +1695,27 @@ use numeric depth: false
 																		-i:703000050
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -1791,24 +1830,27 @@ use numeric depth: false
 																		-i:703000054
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -1923,24 +1965,27 @@ use numeric depth: false
 																		-i:703000058
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -2055,24 +2100,27 @@ use numeric depth: false
 																		-i:703000062
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -2187,24 +2235,27 @@ use numeric depth: false
 																		-i:703000066
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -2319,24 +2370,27 @@ use numeric depth: false
 																		-i:703000070
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -2425,39 +2479,42 @@ use numeric depth: false
 														-i:703000200
 													-o:material
 														-v:type
-															-s:UniqueMaterial
+															-s:Material
 														-o:ptr
-															-o:data
-																-v:type
-																	-s:MaterialData
-																-o:ptr
-																	-a:shaderDefines
-																	-o:defaultShader
-																		-v:shaderPath
-																			-s:Engine/Shaders/UI/sliced.srsl
-																		-a:uniforms
-																			-k:i
-																				-o:d
-																					-v:id
-																						-s:color
-																					-v:type
-																						-s:Vec4
-																					-o:value
-																						-v:x
-																							-f:0.2
-																						-v:y
-																							-f:0.2
-																						-v:z
-																							-f:0.2
-																						-v:w
-																							-f:1
-																		-a:samplers
-																			-k:i
-																				-o:d
-																					-v:id
-																						-s:diffuse
-																					-v:type
-																						-s:Sampler2D
+															-o:source
+																-v:mode
+																	-s:Embedded
+																-o:embedded
+																	-v:type
+																		-s:MaterialData
+																	-o:ptr
+																		-a:shaderDefines
+																		-o:defaultShader
+																			-v:shaderPath
+																				-s:Engine/Shaders/UI/sliced.srsl
+																			-a:uniforms
+																				-k:i
+																					-o:d
+																						-v:id
+																							-s:color
+																						-v:type
+																							-s:Vec4
+																						-o:value
+																							-v:x
+																								-f:0.2
+																							-v:y
+																								-f:0.2
+																							-v:z
+																								-f:0.2
+																							-v:w
+																								-f:1
+																			-a:samplers
+																				-k:i
+																					-o:d
+																						-v:id
+																							-s:diffuse
+																						-v:type
+																							-s:Sampler2D
 										-k:i
 											-o:d
 												-v:type
@@ -2498,24 +2555,27 @@ use numeric depth: false
 																		-i:703000075
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -2608,24 +2668,27 @@ use numeric depth: false
 														-i:703000077
 													-o:material
 														-v:type
-															-s:UniqueMaterial
+															-s:Material
 														-o:ptr
-															-o:data
-																-v:type
-																	-s:MaterialData
-																-o:ptr
-																	-a:shaderDefines
-																	-o:defaultShader
-																		-v:shaderPath
-																			-s:Engine/Shaders/UI/text-mesh.srsl
-																		-a:uniforms
-																		-a:samplers
-																			-k:i
-																				-o:d
-																					-v:id
-																						-s:diffuse
-																					-v:type
-																						-s:Sampler2D
+															-o:source
+																-v:mode
+																	-s:Embedded
+																-o:embedded
+																	-v:type
+																		-s:MaterialData
+																	-o:ptr
+																		-a:shaderDefines
+																		-o:defaultShader
+																			-v:shaderPath
+																				-s:Engine/Shaders/UI/text-mesh.srsl
+																			-a:uniforms
+																			-a:samplers
+																				-k:i
+																					-o:d
+																						-v:id
+																							-s:diffuse
+																						-v:type
+																							-s:Sampler2D
 													-o:font
 														-v:id
 															-s:DeathLovers/Fonts/Pangolin.font
@@ -2714,24 +2777,27 @@ use numeric depth: false
 																		-i:703000081
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -2787,24 +2853,27 @@ use numeric depth: false
 																		-i:703000083
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -2933,24 +3002,27 @@ use numeric depth: false
 																		-i:703000090
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -3069,24 +3141,27 @@ use numeric depth: false
 																		-i:703000093
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -3205,24 +3280,27 @@ use numeric depth: false
 																		-i:703000096
 																	-o:material
 																		-v:type
-																			-s:UniqueMaterial
+																			-s:Material
 																		-o:ptr
-																			-o:data
-																				-v:type
-																					-s:MaterialData
-																				-o:ptr
-																					-a:shaderDefines
-																					-o:defaultShader
-																						-v:shaderPath
-																							-s:Engine/Shaders/UI/text-mesh.srsl
-																						-a:uniforms
-																						-a:samplers
-																							-k:i
-																								-o:d
-																									-v:id
-																										-s:diffuse
-																									-v:type
-																										-s:Sampler2D
+																			-o:source
+																				-v:mode
+																					-s:Embedded
+																				-o:embedded
+																					-v:type
+																						-s:MaterialData
+																					-o:ptr
+																						-a:shaderDefines
+																						-o:defaultShader
+																							-v:shaderPath
+																								-s:Engine/Shaders/UI/text-mesh.srsl
+																							-a:uniforms
+																							-a:samplers
+																								-k:i
+																									-o:d
+																										-v:id
+																											-s:diffuse
+																										-v:type
+																											-s:Sampler2D
 																	-o:font
 																		-v:id
 																			-s:DeathLovers/Fonts/Pangolin.font
@@ -3308,24 +3386,27 @@ use numeric depth: false
 																						-i:703000099
 																					-o:material
 																						-v:type
-																							-s:UniqueMaterial
+																							-s:Material
 																						-o:ptr
-																							-o:data
-																								-v:type
-																									-s:MaterialData
-																								-o:ptr
-																									-a:shaderDefines
-																									-o:defaultShader
-																										-v:shaderPath
-																											-s:Engine/Shaders/UI/text-mesh.srsl
-																										-a:uniforms
-																										-a:samplers
-																											-k:i
-																												-o:d
-																													-v:id
-																														-s:diffuse
-																													-v:type
-																														-s:Sampler2D
+																							-o:source
+																								-v:mode
+																									-s:Embedded
+																								-o:embedded
+																									-v:type
+																										-s:MaterialData
+																									-o:ptr
+																										-a:shaderDefines
+																										-o:defaultShader
+																											-v:shaderPath
+																												-s:Engine/Shaders/UI/text-mesh.srsl
+																											-a:uniforms
+																											-a:samplers
+																												-k:i
+																													-o:d
+																														-v:id
+																															-s:diffuse
+																														-v:type
+																															-s:Sampler2D
 																					-o:font
 																						-v:id
 																							-s:DeathLovers/Fonts/Pangolin.font
@@ -3434,33 +3515,33 @@ use numeric depth: false
 						-o:ptr
 							-o:translation
 								-v:x
-									-f:679
+									-f:701
 								-v:y
-									-f:483
+									-f:378
 							-o:size
 								-v:x
-									-f:1707.35
+									-f:1960.99
 								-v:y
-									-f:1214.51
+									-f:1057.42
 							-o:offsetMin
 								-v:x
-									-f:-174.677
+									-f:-279.496
 								-v:y
-									-f:-124.255
+									-f:-150.712
 							-o:offsetMax
 								-v:x
-									-f:1532.68
+									-f:1681.5
 								-v:y
-									-f:1090.26
+									-f:906.712
 							-o:anchors
 								-o:min
 								-o:max
 							-o:scale
 								-v:x
-									-f:0.795382
+									-f:0.714945
 								-v:y
-									-f:0.795382
+									-f:0.714945
 								-v:z
-									-f:0.795382
+									-f:0.714945
 							-v:localPriority
 								-i:0

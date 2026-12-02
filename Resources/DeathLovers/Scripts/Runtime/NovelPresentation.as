@@ -37,7 +37,7 @@ class NovelPresentation
         FVector2 offset;
         if (transition.kind == "vpunch" && progress < 1)
         {
-            offset.y = MathUtils::Instance().Sin(progress * 31.4159265359f) * 15 * (1 - progress);
+            offset.y = Math::Sin(progress * 31.4159265359f) * 15 * (1 - progress);
         }
         cast<TransformRect@>(view.background.object.GetTransform()).SetVisualOffset(offset);
     }
@@ -70,7 +70,7 @@ class NovelPresentation
         FVector2 bounce;
         if (character.bounceActive)
         {
-            bounce.y = MathUtils::Instance().Sin(float(character.bounceElapsed) * 3.141592653589793f / 0.2f) * 20;
+            bounce.y = Math::Sin(float(character.bounceElapsed) * 3.141592653589793f / 0.2f) * 20;
         }
         rect.SetVisualOffset(bounce);
     }

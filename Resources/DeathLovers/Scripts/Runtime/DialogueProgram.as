@@ -73,8 +73,8 @@ class DialogueProgram
                     {
                         break;
                     }
-                    String tag = RuntimeValues::Trim(text.substring(j + 1, close - j - 1));
-                    if (tag == "w" || RuntimeValues::Starts(tag, "w="))
+                    String tag = text.substring(j + 1, close - j - 1).Trim();
+                    if (tag == "w" || tag.starts_with("w="))
                     {
                         hasWait = true;
                         break;
@@ -101,7 +101,7 @@ class DialogueProgram
             {
                 uint begin = i + key.length();
                 uint end = RuntimeValues::Find(tag, 58, begin);
-                return RuntimeValues::Number(tag.substring(begin, end - begin));
+                return tag.substring(begin, end - begin).ToFloat();
             }
         }
         return fallback;
@@ -149,15 +149,15 @@ class DialogueProgram
                 {
                     Token("input", visible, 0, cps);
                 }
-                else if (RuntimeValues::Starts(tag, "w="))
+                else if (tag.starts_with("w="))
                 {
-                    Token("pause", visible, RuntimeValues::Number(tag.substring(2, tag.length() - 2)), cps);
+                    Token("pause", visible, tag.substring(2, tag.length() - 2).ToFloat(), cps);
                 }
                 else if (tag == "nw")
                 {
                     noWait = true;
                 }
-                else if (RuntimeValues::Starts(tag, "/"))
+                else if (tag.starts_with("/"))
                 {
                     String closing = tag.substring(1, tag.length() - 1);
                     bool found = false;
@@ -201,10 +201,10 @@ class DialogueProgram
                         if (!open.closed && open.name == "size")
                         {
                             String sizeTag = open.tag;
-                            currentSize += RuntimeValues::Number(sizeTag.substring(5, sizeTag.length() - 5));
+                            currentSize += sizeTag.substring(5, sizeTag.length() - 5).ToFloat();
                         }
                     }
-                    float delta = name == "size" ? RuntimeValues::Number(tag.substring(5, tag.length() - 5)) : 0;
+                    float delta = name == "size" ? tag.substring(5, tag.length() - 5).ToFloat() : 0;
                     span.relativeSize = currentSize > 0 ? (currentSize + delta) / currentSize : 1;
                     ++spanCount;
                 }
@@ -215,9 +215,9 @@ class DialogueProgram
                     if (span.name == "cps" && !span.closed)
                     {
                         String value = span.tag;
-                        if (RuntimeValues::Starts(value, "cps=*"))
+                        if (value.starts_with("cps=*"))
                         {
-                            cps *= RuntimeValues::Number(value.substring(5, value.length() - 5));
+                            cps *= value.substring(5, value.length() - 5).ToFloat();
                         }
                     }
                 }
@@ -267,17 +267,17 @@ class DialogueProgram
             {
                 style.relativeSize = float(span.relativeSize);
             }
-            if (RuntimeValues::Starts(tag, "alpha=*"))
+            if (tag.starts_with("alpha=*"))
             {
-                style.color.w = RuntimeValues::Number(tag.substring(7, tag.length() - 7));
+                style.color.w = tag.substring(7, tag.length() - 7).ToFloat();
             }
-            if (RuntimeValues::Starts(tag, "shader=wave"))
+            if (tag.starts_with("shader=wave"))
             {
                 style.customData0.x = Parameter(tag, "u__amplitude=", 5);
                 style.customData0.y = Parameter(tag, "u__frequency=", 2);
                 style.customData0.z = Parameter(tag, "u__wavelength=", 20);
             }
-            if (RuntimeValues::Starts(tag, "shader=shake"))
+            if (tag.starts_with("shader=shake"))
             {
                 style.customData1.x = Parameter(tag, "u__amplitude=", 1.5f);
                 style.customData1.y = Parameter(tag, "u__speed=", 50);

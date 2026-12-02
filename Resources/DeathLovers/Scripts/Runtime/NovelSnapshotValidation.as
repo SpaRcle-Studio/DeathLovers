@@ -15,7 +15,7 @@ namespace NovelSnapshotValidation
 
     bool Resource(const String &in id, const Map<String, String> &in paths)
     {
-        return id == "builtin:black" || id == "hidden" || (paths.contains(id) && !RuntimeValues::Starts(id, "audio/"));
+        return id == "builtin:black" || id == "hidden" || (paths.contains(id) && !id.starts_with("audio/"));
     }
 
     bool History(const Vector<NovelHistoryEntry> &in entries, const Map<String, NovelSpeaker> &in speakers)
@@ -142,7 +142,7 @@ namespace NovelSnapshotValidation
         for (uint i = 0; i < 3; ++i)
         {
             NovelAudioChannel@ channel = a.Channel(i == 0 ? "Music" : i == 1 ? "Sfx" : "Voice");
-            if ((channel.resourceId != "" && (!paths.contains(channel.resourceId) || !RuntimeValues::Starts(channel.resourceId, "audio/"))) ||
+            if ((channel.resourceId != "" && (!paths.contains(channel.resourceId) || !channel.resourceId.starts_with("audio/"))) ||
                 !Nonnegative(channel.position) || !Nonnegative(channel.gain) || !Nonnegative(channel.targetGain) ||
                 !Nonnegative(channel.fadeFrom) || !Nonnegative(channel.fadeRemaining) || !Nonnegative(channel.fadeDuration) ||
                 channel.fadeRemaining > channel.fadeDuration)

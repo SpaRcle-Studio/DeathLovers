@@ -112,9 +112,9 @@ class NovelSaves
                 {
                     if (SlotId(i) == id)
                     {
-                        GameObject@ thumbnail = menu.Child(menu.Child(grid, "Slot" + RuntimeValues::Index(i)), "Thumbnail");
+                        GameObject@ thumbnail = menu.Child(menu.Child(grid, "Slot" + i), "Thumbnail");
                         cast<Sprite@>(thumbnail.GetComponent("Sprite")).SetTextureData(png);
-                        previewKeys.set(RuntimeValues::Index(i), storageGroup + "/" + id + "/" + record.View().ToJson());
+                        previewKeys.set("" + i,storageGroup + "/" + id + "/" + record.View().ToJson());
                     }
                 }
             }
@@ -139,7 +139,7 @@ class NovelSaves
 
     String Two(uint number)
     {
-        return (number < 10 ? "0" : "") + RuntimeValues::Index(number);
+        return (number < 10 ? "0" : "") + number;
     }
 
     String SlotId(uint index)
@@ -173,22 +173,22 @@ class NovelSaves
             diagnostic = "Не удалось добавить сетку сохранений в иерархию меню.";
             return;
         }
-        cast<TransformRect@>(grid.GetTransform()).SetAnchoredPosition(menu.runtime.view.Vec(500, -240));
+        cast<TransformRect@>(grid.GetTransform()).SetAnchoredPosition(FVector2(500, -240));
         for (uint i = 0; i < 6; ++i)
         {
-            GameObject@ slot = menu.runtime.view.Rect(grid, "Slot" + RuntimeValues::Index(i), 0, 0, 400, 310);
+            GameObject@ slot = menu.runtime.view.Rect(grid, "Slot" + i, 0, 0, 400, 310);
             NovelVisualSlot@ background = menu.runtime.view.Image(slot, "Background");
-            cast<TransformRect@>(background.object.GetTransform()).SetSize(menu.runtime.view.Vec(400, 310));
+            cast<TransformRect@>(background.object.GetTransform()).SetSize(FVector2(400, 310));
             background.image.SetTexturePath("DeathLovers/UI/button/slot_idle_background.png");
             NovelVisualSlot@ image = menu.runtime.view.Image(slot, "Thumbnail");
-            cast<TransformRect@>(image.object.GetTransform()).SetSize(menu.runtime.view.Vec(384, 216));
-            cast<TransformRect@>(image.object.GetTransform()).SetAnchoredPosition(menu.runtime.view.Vec(8, -8));
+            cast<TransformRect@>(image.object.GetTransform()).SetSize(FVector2(384, 216));
+            cast<TransformRect@>(image.object.GetTransform()).SetAnchoredPosition(FVector2(8, -8));
             cast<TransformRect@>(image.object.GetTransform()).localPriority = 2;
             menu.runtime.view.Label(menu.runtime.view.Rect(slot, "Caption", 8, 230, 384, 70), "Пусто").fontSize = 23;
             UIButton@ button = cast<UIButton@>(slot.GetOrCreateComponent("UIButton"));
-            button.SetClickReceiver(receiver, "SaveSlot" + RuntimeValues::Index(i));
-            MakeButton(slot, "Delete", "Удалить", 270, 275, "DeleteSlot" + RuntimeValues::Index(i));
-            cast<TransformRect@>(menu.Child(slot, "Delete").GetTransform()).SetSize(menu.runtime.view.Vec(120, 35));
+            button.SetClickReceiver(receiver, "SaveSlot" + i);
+            MakeButton(slot, "Delete", "Удалить", 270, 275, "DeleteSlot" + i);
+            cast<TransformRect@>(menu.Child(slot, "Delete").GetTransform()).SetSize(FVector2(120, 35));
             cast<TextMesh@>(menu.Child(slot, "Delete").GetComponent("TextMesh")).fontSize = 22;
         }
         MakeButton(menu.load, "ManualTab", "Ручные", 500, 150, "ManualSaves");
@@ -225,7 +225,7 @@ class NovelSaves
     bool CanSave()
     {
         return configured && menu.inGame && menu.runtime.state !is null && menu.runtime.PhaseName() != "Ready" &&
-            !(menu.runtime.PhaseName() == "Finished" && RuntimeValues::Starts(menu.runtime.state.core.diagnostic, "NovelSession : ")) &&
+            !(menu.runtime.PhaseName() == "Finished" && menu.runtime.state.core.diagnostic.starts_with("NovelSession : ")) &&
             !menu.runtime.presentation.waitingTextures;
     }
 
@@ -244,7 +244,7 @@ class NovelSaves
         }
         menu.Text(menu.load, "StorageStatus", listingError == "" ? "" : "Некоторые сохранения недоступны: " + listingError);
         menu.Text(menu.load, "Title", saveMode ? "Сохранить" : "Загрузить");
-        menu.Text(menu.load, "Page", group == "manual" ? RuntimeValues::Index(page) + " / 10" : "");
+        menu.Text(menu.load, "Page", group == "manual" ? page + " / 10" : "");
         menu.Button(menu.load, "PreviousPage").SetInteractable(!busy && group == "manual" && page > 1);
         menu.Button(menu.load, "NextPage").SetInteractable(!busy && group == "manual" && page < 10);
         menu.Button(menu.load, "ManualTab").SetInteractable(!busy);
@@ -255,13 +255,13 @@ class NovelSaves
             String id = SlotId(i);
             JsonValueView@ record = Find(id);
             bool exists = record.IsValid() && record.Has("slotId");
-            GameObject@ slot = menu.Child(grid, "Slot" + RuntimeValues::Index(i));
+            GameObject@ slot = menu.Child(grid, "Slot" + i);
             menu.Text(slot, "Caption", exists ? record.Get("displayTime").GetString() + "\n" + record.Get("sceneTitle").GetString() : "Пусто");
             cast<UIButton@>(slot.GetComponent("UIButton")).SetInteractable(!busy && (saveMode ? group == "manual" && CanSave() : exists));
             menu.Button(slot, "Delete").SetInteractable(!busy && exists);
             GameObject@ thumbnail = menu.Child(slot, "Thumbnail");
             thumbnail.SetEnabled(exists);
-            String previewIndex = RuntimeValues::Index(i);
+            String previewIndex = "" + i;
             String previewKey;
             if (exists)
             {
@@ -416,7 +416,8 @@ class NovelSaves
             return;
         }
         String id = SlotId(index);
-        bool exists = Find(id).Has("slotId");
+        JsonValueView@ record = Find(id);
+        bool exists = record.IsValid() && record.Has("slotId");
         if (deleting && !exists || !saveMode && !exists)
         {
             return;

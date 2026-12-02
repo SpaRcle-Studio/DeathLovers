@@ -73,7 +73,7 @@ class StoryDebugPanel : ScriptBehaviour
         String stack;
         for (uint i = 0; i < state.core.frames.size(); ++i)
         {
-            stack = stack + (i == 0 ? "" : " > ") + state.core.frames[i].label + ":" + RuntimeValues::Index(state.core.frames[i].step);
+            stack = stack + (i == 0 ? "" : " > ") + state.core.frames[i].label + ":" + state.core.frames[i].step;
         }
         text = text + "\nStack: " + stack;
         text = text + "\nVariables: " + SerializeScriptValue(state.core.vars);

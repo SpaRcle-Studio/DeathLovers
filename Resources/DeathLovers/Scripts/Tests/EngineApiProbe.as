@@ -50,6 +50,7 @@ class EngineApiProbe : ScriptBehaviour
             AudioMixer::Instance().AddGroup(interfaceAudio);
         }
         audio.SetGroup("Interface");
+        TestNativeApi();
         TestJson();
         SetFormattedText();
     }
@@ -61,6 +62,59 @@ class EngineApiProbe : ScriptBehaviour
         {
             ++failures;
         }
+    }
+
+    void TestNativeApi()
+    {
+        Path folder("DeathLovers/Tests");
+        Path file = folder.Concat("engine-api.json");
+        Check(file.GetExtension() == "json");
+        Check(file.GetBaseName() == "engine-api");
+        Check(file.GetBaseNameAndExt() == "engine-api.json");
+        Check(file.GetFolder().Concat("engine-api.json") == file);
+        Check(file.RemoveSubPath(folder) == Path("engine-api.json"));
+        Check(file.ConcatExt("bak").GetExtension() == "bak");
+        Check(folder < file || file < folder);
+
+        String text = "Native";
+        text += "Api";
+        text.ToUpperInPlace();
+        Check(text == "NATIVEAPI");
+        text.ToLowerInPlace();
+        Check(text == "nativeapi");
+        text.clear();
+        Check(text.empty());
+
+        FVector3 a(1.0f, 2.0f, 3.0f);
+        const FVector3 unitX = FVector3::UnitX();
+        Check(a + unitX == FVector3(2.0f, 2.0f, 3.0f));
+        Check((a - unitX) * 2.0f == FVector3(0.0f, 4.0f, 6.0f));
+        Check(-a == FVector3(-1.0f, -2.0f, -3.0f));
+        Check(unitX.Cross(FVector3::UnitY()) == FVector3::UnitZ());
+        Check(Math::Abs(unitX.Dot(FVector3::UnitY())) < 0.0001f);
+        Check(Math::Abs(FVector3(3.0f, 4.0f, 0.0f).Length() - 5.0f) < 0.0001f);
+        FVector3 scaled = a;
+        scaled *= 2.0f;
+        scaled -= a;
+        Check(scaled == a);
+        Check(Quaternion::Identity() * a == a);
+        Check(Math::Abs(FVector2(3.0f, 4.0f).Length() - 5.0f) < 0.0001f);
+        Check(FColor::Red().r > 0.999f && FColor::Red().g < 0.001f);
+        Check(Math::Abs(Math::Clamp(5.0f, 0.0f, 1.0f) - 1.0f) < 0.0001f);
+        Check(Math::Abs(Math::Lerp(0.0f, 10.0f, 0.5f) - 5.0f) < 0.0001f);
+
+        Check("  padded \t".Trim() == "padded");
+        Check("a,,b".Split(",").size() == 3 && "a,,b".Split(",")[1] == "");
+        Check(" one  two ".SplitWords().size() == 2);
+        Check(String::Join("a,,b".Split(","), "+") == "a++b");
+        Check("x-y-z".Replace("-", "") == "xyz");
+        Check("MiXeD".ToLower() == "mixed" && "MiXeD".ToUpper() == "MIXED");
+        Check("42".ToInt() == 42 && "4.5".ToInt(-1) == -1 && "4.5".IsNumber() && !" 4".IsNumber());
+        Check(Math::Abs("-1.25e2".ToFloat() + 125.0f) < 0.001f && Math::Abs("invalid".ToFloat()) < 0.000001f);
+        Check("item " + 7 == "item 7" && 7 + " items" == "7 items");
+        Check(String::FromFloat(1.5, 2) == "1.50");
+        Check("abc".find("c") == 2 && "abc".find("z") == -1 && "abc".starts_with("ab") && "abc".ends_with(""));
+        Check(Path("a/b") + ".bak" == Path("a/b.bak"));
     }
 
     void TestJson()
@@ -139,8 +193,6 @@ class EngineApiProbe : ScriptBehaviour
         Check(DeserializeScriptValue(SerializeScriptValue(empty), restored));
         Check(restored.core.frames.size() == 0 && restored.core.vars.roots == 0 && restored.core.history.size() == 0 &&
             restored.rollbackCheckpoints.size() == 0 && restored.core.presentation.characters.size() == 0);
-        Check(RuntimeValues::Number("-1.25e2") < -124.999f && RuntimeValues::Number("-1.25e2") > -125.001f);
-        Check(RuntimeValues::Number("invalid") > -0.000001f && RuntimeValues::Number("invalid") < 0.000001f);
         status.SetText(failures == 0 ? "Typed snapshots and external JSON: passed in this run" :
             "Typed snapshot/JSON FAIL: inspect failures and engine diagnostics");
     }

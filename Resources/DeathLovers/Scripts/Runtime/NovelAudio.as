@@ -51,14 +51,14 @@ class NovelAudio
         NovelAudioSlot voice;
         voice.id = "Voice";
         @voice.source = Source(parent, "StoryVoice", "Voice");
-        voice.source.set_continueOnDisable(true);
+        voice.source.continueOnDisable = true;
         @sfx.next = voice;
         NovelAudioSlot@ previous;
         for (uint i = 0; i < 10; ++i)
         {
             NovelAudioSlot slot;
-            @slot.source = Source(parent, "Typewriter" + RuntimeValues::Index(i), "Voice");
-            slot.source.set_continueOnDisable(true);
+            @slot.source = Source(parent, "Typewriter" + i, "Voice");
+            slot.source.continueOnDisable = true;
             if (previous is null)
             {
                 @voices = slot;
