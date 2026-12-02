@@ -160,10 +160,13 @@ use numeric depth: false
 																		-i:2380145295570613651
 																	-o:material
 																		-v:type
-																			-s:FileMaterial
+																			-s:Material
 																		-o:ptr
-																			-v:materialPath
-																				-s:Engine/Materials/UI/ui.mat
+																			-o:source
+																				-v:mode
+																					-s:File
+																				-v:path
+																					-s:Engine/Materials/UI/ui.mat
 																	-o:texture
 																		-v:id
 																			-s:DeathLovers/UI/load_screen.png
@@ -211,9 +214,9 @@ use numeric depth: false
 													-f:64
 											-o:scale
 												-v:x
-													-f:6.58594
+													-f:5.90625
 												-v:y
-													-f:6.58594
+													-f:5.90625
 												-v:z
 													-f:1
 						-k:i
@@ -233,10 +236,13 @@ use numeric depth: false
 														-i:3565075974819809445
 													-o:material
 														-v:type
-															-s:FileMaterial
+															-s:Material
 														-o:ptr
-															-v:materialPath
-																-s:Engine/Materials/UI/text-mesh.mat
+															-o:source
+																-v:mode
+																	-s:File
+																-v:path
+																	-s:Engine/Materials/UI/text-mesh.mat
 													-v:text
 														-s:Loading scripts...
 													-v:fontSize
@@ -289,10 +295,13 @@ use numeric depth: false
 														-i:2767392105774407621
 													-o:material
 														-v:type
-															-s:FileMaterial
+															-s:Material
 														-o:ptr
-															-v:materialPath
-																-s:Engine/Materials/UI/text-mesh.mat
+															-o:source
+																-v:mode
+																	-s:File
+																-v:path
+																	-s:Engine/Materials/UI/text-mesh.mat
 													-v:text
 														-s:Loading font scene textures: 0123456789/
 									-v:name
@@ -334,10 +343,13 @@ use numeric depth: false
 														-i:3939732024608263454
 													-o:material
 														-v:type
-															-s:FileMaterial
+															-s:Material
 														-o:ptr
-															-v:materialPath
-																-s:Engine/Materials/UI/text-mesh.mat
+															-o:source
+																-v:mode
+																	-s:File
+																-v:path
+																	-s:Engine/Materials/UI/text-mesh.mat
 									-v:name
 										-s:Preload
 									-o:transform
@@ -368,19 +380,19 @@ use numeric depth: false
 						-o:ptr
 							-o:translation
 								-v:x
-									-f:663
+									-f:679
 								-v:y
-									-f:421.5
+									-f:378
 							-o:size
 								-v:x
-									-f:1326
+									-f:1358
 								-v:y
-									-f:843
+									-f:756
 							-o:offsetMax
 								-v:x
-									-f:1326
+									-f:1358
 								-v:y
-									-f:843
+									-f:756
 							-o:anchors
 								-o:min
 								-o:max
