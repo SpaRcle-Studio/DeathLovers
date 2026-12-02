@@ -347,21 +347,10 @@ class StoryRunner
         return true;
     }
 
+    /// FNV-1a 64 в 16 hex-цифрах: идентификаторы позиций в сохранениях, менять формат нельзя
     String Hash(const String &in text)
     {
-        uint64 hash = 0xcbf29ce484222325;
-        for (uint i = 0; i < text.length(); ++i)
-        {
-            hash ^= uint64(text.byteAt(i));
-            hash *= 0x100000001b3;
-        }
-        String digits = "0123456789abcdef";
-        String result;
-        for (int shift = 60; shift >= 0; shift -= 4)
-        {
-            result = result + digits.substring(uint((hash >> uint(shift)) & 15), 1);
-        }
-        return result;
+        return String::ToHex(text.Fnv1a64(), 16);
     }
 
     void CheckPosition(const String &in id)

@@ -408,7 +408,7 @@ class MenuNavigation : ScriptBehaviour
         MenuSession::activeScreen = "MainMenu";
         ScreenOpacity(main, 1.0f);
         main.SetEnabled(true);
-        if (!music.IsPlaying())
+        if (!music.IsPlaying() && !music.IsPending())
         {
             music.Play();
         }

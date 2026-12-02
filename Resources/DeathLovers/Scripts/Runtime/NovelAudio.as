@@ -163,7 +163,8 @@ class NovelAudio
                 }
             }
             channel.position = slot.source.GetPlaybackPosition();
-            channel.completed = !slot.source.IsPlaying();
+            // трек может еще загружаться асинхронно: это не завершение
+            channel.completed = !slot.source.IsPlaying() && !slot.source.IsPending();
         }
     }
 

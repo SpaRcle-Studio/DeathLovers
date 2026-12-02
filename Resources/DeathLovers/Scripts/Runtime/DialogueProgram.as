@@ -12,6 +12,9 @@ class DialogueProgram
     Vector<DialogueSpan> spans;
     uint tokenCount = 0;
     uint spanCount = 0;
+    /// токены первого прохода Compile с байтовыми позициями; переиспользуется между репликами
+    Vector<DialogueToken> pending;
+    uint pendingCount = 0;
     String diagnostic;
     bool noWait = false;
 
@@ -22,22 +25,13 @@ class DialogueProgram
 
     String AutoWaits(const String &in source)
     {
-        String text;
-        for (uint i = 0; i < source.length(); ++i)
-        {
-            if (i + 3 <= source.length() && source.substring(i, 3) == "…")
-            {
-                text = text + "...";
-                i += 2;
-            }
-            else
-            {
-                text = text + source.substring(i, 1);
-            }
-        }
+        String text = source.Replace("…", "...");
+        uint length = text.length();
+        // текст копируется в результат кусками между вставками, а не по байту
         String result;
+        uint copied = 0;
         bool inside = false;
-        for (uint i = 0; i < text.length(); ++i)
+        for (uint i = 0; i < length; ++i)
         {
             uint ch = text.byteAt(i);
             if (ch == 123)
@@ -48,18 +42,17 @@ class DialogueProgram
             {
                 inside = false;
             }
-            result = result + text.substring(i, 1);
             if (inside || !Punctuation(ch))
             {
                 continue;
             }
-            if (ch == 46 && i > 0 && i + 1 < text.length() && RuntimeValues::Digit(text.byteAt(i - 1)) && RuntimeValues::Digit(text.byteAt(i + 1)))
+            if (ch == 46 && i > 0 && i + 1 < length && RuntimeValues::Digit(text.byteAt(i - 1)) && RuntimeValues::Digit(text.byteAt(i + 1)))
             {
                 continue;
             }
             uint j = i + 1;
             bool hasWait = false;
-            while (j < text.length())
+            while (j < length)
             {
                 if (RuntimeValues::Space(text.byteAt(j)))
                 {
@@ -69,7 +62,7 @@ class DialogueProgram
                 if (text.byteAt(j) == 123)
                 {
                     uint close = RuntimeValues::Find(text, 125, j);
-                    if (close == text.length())
+                    if (close == length)
                     {
                         break;
                     }
@@ -84,12 +77,15 @@ class DialogueProgram
                 }
                 break;
             }
-            bool group = (i > 0 && Punctuation(text.byteAt(i - 1))) || (i + 1 < text.length() && Punctuation(text.byteAt(i + 1)));
-            if (!hasWait && (group || j < text.length()))
+            bool group = (i > 0 && Punctuation(text.byteAt(i - 1))) || (i + 1 < length && Punctuation(text.byteAt(i + 1)));
+            if (!hasWait && (group || j < length))
             {
-                result = result + "{w=0.25}";
+                result += text.substring(copied, i + 1 - copied);
+                result += "{w=0.25}";
+                copied = i + 1;
             }
         }
+        result += text.substring(copied);
         return result;
     }
 
@@ -120,38 +116,109 @@ class DialogueProgram
         token.cps = cps;
     }
 
+    void PendingToken(const String &in kind, uint position, float value, float cps)
+    {
+        if (pendingCount >= pending.size())
+        {
+            pending.resize(pendingCount + 1);
+        }
+        DialogueToken@ token = pending[pendingCount++];
+        token.kind = kind;
+        token.index = position;
+        token.value = value;
+        token.cps = cps;
+    }
+
+    /// Число графем plain до байтовой позиции: начала графем строки и ее префикса до этой позиции совпадают
+    uint Visible(const Vector<uint> &in starts, uint position)
+    {
+        uint low = 0;
+        uint high = starts.size();
+        while (low < high)
+        {
+            uint middle = (low + high) / 2;
+            if (starts[middle] < position)
+            {
+                low = middle + 1;
+            }
+            else
+            {
+                high = middle;
+            }
+        }
+        return low;
+    }
+
+    /// Второй проход Compile: байтовые позиции -> номера графем, кусок текста "run" -> токен на каждую графему
+    void Resolve()
+    {
+        Vector<uint> starts = plain.GraphemeStarts();
+        uint startCount = starts.size();
+        uint consumed = 0;
+        for (uint t = 0; t < pendingCount; ++t)
+        {
+            DialogueToken@ token = pending[t];
+            while (consumed < startCount && starts[consumed] < token.index)
+            {
+                ++consumed;
+            }
+            if (token.kind != "run")
+            {
+                Token(token.kind, consumed, token.value, token.cps);
+                continue;
+            }
+            uint end = token.index + uint(token.value);
+            for (; consumed < startCount && starts[consumed] < end; ++consumed)
+            {
+                Token(RuntimeValues::Space(plain.byteAt(starts[consumed])) ? "space" : "glyph", consumed + 1, 0, token.cps);
+            }
+        }
+        for (uint j = 0; j < spanCount; ++j)
+        {
+            DialogueSpan@ span = spans[j];
+            span.begin = Visible(starts, span.begin);
+            span.end = Visible(starts, span.end);
+        }
+    }
+
     void Compile(const String &in source, bool autoWait)
     {
         plain = "";
         diagnostic = "";
         noWait = false;
         tokenCount = 0;
+        pendingCount = 0;
         spanCount = 0;
         tokens.reserve(source.length());
         spans.reserve(16);
         String text = autoWait ? AutoWaits(source) : source;
-        uint visible = 0;
+        uint length = text.length();
+        // Первый проход: текст между тегами копируется в plain целиком, позиции токенов и спанов - байты plain.
+        // Номера графем считает Resolve одним проходом, а не пересчетом plain на каждый символ.
+        bool tagsClosed = true;
         float cps = 1;
-        for (uint i = 0; i < text.length();)
+        for (uint i = 0; i < length;)
         {
             if (text.byteAt(i) == 123)
             {
                 uint close = RuntimeValues::Find(text, 125, i);
-                if (close == text.length())
+                if (close == length)
                 {
                     diagnostic = "Unclosed text tag";
-                    return;
+                    tagsClosed = false;
+                    break;
                 }
+                uint position = plain.length();
                 String tag = text.substring(i + 1, close - i - 1);
                 uint equal = RuntimeValues::Find(tag, 61, 0);
                 String name = tag.substring(0, equal);
                 if (tag == "w")
                 {
-                    Token("input", visible, 0, cps);
+                    PendingToken("input", position, 0, cps);
                 }
                 else if (tag.starts_with("w="))
                 {
-                    Token("pause", visible, tag.substring(2, tag.length() - 2).ToFloat(), cps);
+                    PendingToken("pause", position, tag.substring(2, tag.length() - 2).ToFloat(), cps);
                 }
                 else if (tag == "nw")
                 {
@@ -166,7 +233,7 @@ class DialogueProgram
                         DialogueSpan@ span = spans[uint(j)];
                         if (!span.closed && span.name == closing)
                         {
-                            span.end = visible;
+                            span.end = position;
                             span.closed = true;
 
                             found = true;
@@ -191,7 +258,7 @@ class DialogueProgram
                     DialogueSpan@ span = spans[spanCount];
                     span.name = name;
                     span.tag = tag;
-                    span.begin = visible;
+                    span.begin = position;
                     span.end = 0;
                     span.closed = false;
                     float currentSize = 33;
@@ -224,16 +291,17 @@ class DialogueProgram
                 i = close + 1;
                 continue;
             }
-            uint bytes = text.byteAt(i) < 128 ? 1 : text.byteAt(i) < 224 ? 2 : text.byteAt(i) < 240 ? 3 : 4;
-            plain = plain + text.substring(i, bytes);
-            uint count = plain.graphemeCount();
-            if (count > visible)
-            {
-                visible = count;
-                Token(RuntimeValues::Space(text.byteAt(i)) ? "space" : "glyph", visible, 0, cps);
-            }
-            i += bytes;
+            uint next = RuntimeValues::Find(text, 123, i);
+            PendingToken("run", plain.length(), float(next - i), cps);
+            plain += text.substring(i, next - i);
+            i = next;
         }
+        Resolve();
+        if (!tagsClosed)
+        {
+            return;
+        }
+        uint visible = plain.graphemeCount();
         for (uint j = 0; j < spanCount; ++j)
         {
             DialogueSpan@ span = spans[j];
